@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streamzy Store | Cuentas y Recargas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <style>
+        :root { --primary: #00d2ff; --secondary: #3a7bd5; --whatsapp: #25D366; }
+        body { background: #f8fafc; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        
+        .hero { 
+            background: linear-gradient(135deg, var(--primary), var(--secondary)); 
+            color: white; padding: 60px 0; 
+            border-bottom-left-radius: 50px; border-bottom-right-radius: 50px;
+            box-shadow: 0 10px 30px rgba(58, 123, 213, 0.3);
+        }
+
+        .card-servicio { 
+            border: none; border-radius: 25px; transition: 0.4s; 
+            background: white; overflow: hidden;
+        }
+        .card-servicio:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        .price-tag { font-size: 2.2rem; font-weight: 900; color: var(--secondary); margin: 10px 0; }
+
+        .btn-buy { 
+            background: var(--whatsapp); color: white; border-radius: 50px; 
+            font-weight: bold; border: none; padding: 12px; 
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            text-decoration: none; transition: 0.3s;
+        }
+        .btn-buy:hover { background: #128C7E; color: white; transform: scale(1.03); }
+
+        .metodos-pago { background: white; border-radius: 30px; padding: 30px; margin-top: 40px; }
+        .metodo-item { 
+            border: 1px solid #eee; padding: 20px; border-radius: 20px; 
+            text-align: center; height: 100%; transition: 0.3s;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .metodo-item:hover { background: #fdfdfd; border-color: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <header class="hero text-center">
+        <div class="container px-4">
+            <h1 class="display-4 fw-bold mb-2">🚀 STREAMZY STORE</h1>
+            <p class="lead fs-5 opacity-90">Tu aliado en Cuentas Premium y Recargas</p>
+            <span class="badge bg-white text-primary px-3 py-2 rounded-pill fw-bold shadow-sm">📍 Caracas, Venezuela</span>
+        </div>
+    </header>
+
+    <main class="container my-5 px-4">
+        
+        <div class="row g-4">
+            {% for s in servicios %}
+            <div class="col-lg-4 col-md-6">
+                <div class="card card-servicio h-100 shadow-sm p-4 text-center">
+                    <div>
+                        <span class="badge bg-success bg-opacity-10 text-success mb-2 px-3 py-2 rounded-pill fw-bold">DISPONIBLE ✅</span>
+                        <h2 class="fw-bold text-uppercase mt-2 h4">{{ s.nombre }}</h2>
+                        <div class="price-tag">${{ s.price_venta|default:s.precio_venta }}</div>
+                        <p class="text-muted small mb-4">Entrega inmediata con garantía total del mes.</p>
+                        
+                        <a href="https://wa.me/584122959390?text=Hola+Streamzy!+Me+interesa+comprar+{{ s.nombre }}" 
+                           target="_blank" class="btn btn-buy shadow-sm">
+                           <span class="material-symbols-outlined">shopping_cart</span>
+                           COMPRAR AHORA
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <p class="fs-5 text-muted">Cargando los mejores servicios para ti...</p>
+            </div>
+            {% endfor %}
+        </div>
+
+        <section class="metodos-pago shadow-sm border mt-5">
+            <h4 class="text-center fw-bold mb-4 text-secondary text-uppercase" style="letter-spacing: 1px;">💳 Formas de Pago</h4>
+            <div class="row g-3 justify-content-center">
+                
+                <div class="col-6 col-md-3">
+                    <div class="metodo-item">
+                        <img src="https://cryptologos.cc/logos/binance-coin-bnb-logo.png?v=024" height="35" class="mb-2" alt="Binance">
+                        <span class="fw-bold small text-dark">Binance P2P</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="metodo-item">
+                        <span class="material-symbols-outlined text-info mb-2" style="font-size: 35px;">credit_card</span>
+                        <span class="fw-bold small text-dark">Zinli</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="metodo-item">
+                        <span class="material-symbols-outlined text-primary mb-2" style="font-size: 35px;">account_balance</span>
+                        <span class="fw-bold small text-dark">Pago Móvil</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="metodo-item">
+                        <span class="material-symbols-outlined text-success mb-2" style="font-size: 35px;">payments</span>
+                        <span class="fw-bold small text-dark">Efectivo</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-5 text-muted">
+        <div class="container">
+            <hr class="mb-4 opacity-10">
+            <p class="mb-1 fw-bold">Streamzy Play © 2026</p>
+            <p class="small mb-0">Caracas, Distrito Capital</p>
+        </div>
+    </footer>
+
+</body>
+</html>
